@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://timbrana.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
@@ -26,21 +26,21 @@
   </url>
   <url>
     <loc>https://timbrana.com/project-awareness.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://timbrana.com/guides.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/construction-daily-log-guide.html</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/daily-log.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/field-to-office-communication-construction.html</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
@@ -55,59 +55,59 @@
   </url>
   <url>
     <loc>https://timbrana.com/trade-partner-return-commitment-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/owner-field-change-request-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/failed-inspection-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/material-delivery-delay-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/field-condition-needs-rfi-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/trade-partner-no-show-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/owner-question-walkthrough-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/field-change-cost-impact-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/damaged-material-delivery-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/issue.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://timbrana.com/trade-work-blocked-by-another-trade-construction.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://timbrana.com/assets/project.png</image:loc></image:image>
   </url>
-  <url><loc>https://timbrana.com/construction-punch-list-software.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://timbrana.com/construction-rfi-tracking-software.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://timbrana.com/construction-punch-list-software.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://timbrana.com/construction-rfi-tracking-software.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://timbrana.com/construction-project-continuity.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://timbrana.com/construction-project-delays-small-issues.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://timbrana.com/calculators/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://timbrana.com/calculators/project-blind-spot/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://timbrana.com/calculators/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://timbrana.com/calculators/project-blind-spot/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://timbrana.com/calculators/punch-list/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
