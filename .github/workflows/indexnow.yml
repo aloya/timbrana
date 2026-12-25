@@ -1,9 +1,7 @@
 name: IndexNow notifications
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
 permissions:
   contents: read
@@ -13,13 +11,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Submit updated sitemap URLs
@@ -27,8 +25,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
-          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
-          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          RUN_NUMBER: ${{ github.run_number }}
+          HEAD_SHA: ${{ github.sha }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -42,13 +40,13 @@ jobs:
           NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
           def urls(xml):
-              result = set()
-              for node in ET.fromstring(xml).findall("s:url/s:loc", NS):
-                  value = (node.text or "").strip()
+              result = {}
+              for node in ET.fromstring(xml).findall("s:url", NS):
+                  value = (node.findtext("s:loc", default="", namespaces=NS)).strip()
                   parsed = urlsplit(value)
                   if parsed.scheme != "https" or parsed.netloc != HOST:
                       raise ValueError(f"Unexpected sitemap URL: {value}")
-                  result.add(value)
+                  result[value] = node.findtext("s:lastmod", default="", namespaces=NS)
               if not result:
                   raise ValueError("Empty sitemap")
               return result
@@ -56,7 +54,27 @@ jobs:
           def git(*args):
               return subprocess.check_output(["git", *args], text=True).strip()
 
-          # Wait for the publicly served key and sitemap to match the deployed files.
+          def api(path):
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/{os.environ['REPOSITORY']}/{path}",
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                           "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.load(response)
+
+          # The branch-based Pages workflow is generated dynamically. A push trigger
+          # is reliable even when workflow_run events from that workflow are absent.
+          for attempt in range(24):
+              runs = api(f"actions/runs?head_sha={os.environ['HEAD_SHA']}&per_page=50")["workflow_runs"]
+              if any(r["name"] == "pages build and deployment" and
+                     r["head_sha"] == os.environ["HEAD_SHA"] and
+                     r["conclusion"] == "success" for r in runs):
+                  break
+              if attempt == 23:
+                  raise RuntimeError("No successful Pages deployment for this commit.")
+              time.sleep(15)
+
+          # Wait for the publicly served key and sitemap dates to match the deployed files.
           current = urls(Path("sitemap.xml").read_text())
           for attempt in range(6):
               try:
@@ -71,16 +89,11 @@ jobs:
                   print(f"Waiting for public deployment: {exc}", flush=True)
                   time.sleep(10)
 
-          selected = current.copy()
-          if os.environ["EVENT_NAME"] == "workflow_run":
-              # Compare against the previous successful Pages deployment, not just HEAD^.
-              api = (f"https://api.github.com/repos/{os.environ['REPOSITORY']}/actions/workflows/"
-                     f"{os.environ['WORKFLOW_ID']}/runs?branch=main&status=success&per_page=20")
-              request = urllib.request.Request(api, headers={
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "Accept": "application/vnd.github+json"})
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  runs = json.load(response)["workflow_runs"]
+          selected = set(current)
+          if os.environ["EVENT_NAME"] == "push":
+              # Compare with the last successful notification, not merely the prior
+              # deployment; this catches updates missed by a failed or skipped run.
+              runs = api("actions/workflows/indexnow.yml/runs?branch=main&status=success&per_page=50")["workflow_runs"]
               previous = next((r["head_sha"] for r in runs
                   if r["run_number"] < int(os.environ["RUN_NUMBER"])), None)
               if previous:
@@ -90,10 +103,15 @@ jobs:
                       shared = any(p.startswith(("assets/", "public/")) or p in
                           ("config.js", "robots.txt", "CNAME", ".github/workflows/indexnow.yml")
                           for p in changed)
-                      selected = old ^ current
-                      for url in current | old:
-                          path = urlsplit(url).path.lstrip("/") or "index.html"
-                          if shared or path in changed:
+                      selected = set(old) ^ set(current)
+                      for url in set(current) | set(old):
+                          path = urlsplit(url).path.lstrip("/")
+                          page = path + "index.html" if not path or path.endswith("/") else path
+                          # Directory routes must map to index.html and associated
+                          # local calculator scripts/styles, not the bare directory.
+                          local = bool(path and path.endswith("/") and
+                                       any(p.startswith(path) for p in changed))
+                          if shared or page in changed or local or current.get(url) != old.get(url):
                               selected.add(url)
                   except (subprocess.CalledProcessError, ValueError, ET.ParseError):
                       print("Previous sitemap unavailable; submitting current sitemap.")
